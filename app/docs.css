@@ -1,0 +1,14 @@
+/* Shared by help, terms, rules, privacy and delete-account. */
+:root{--bg:#f7f8fe;--ink:#14172b;--soft:#565b73;--link:#3f49b8;--line:#d9ddf0}
+@media(prefers-color-scheme:dark){:root{--bg:#12141f;--ink:#eceefa;--soft:#a9aec7;--link:#aab2ff;--line:#2b2f45}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 system-ui,sans-serif;overflow-wrap:break-word}
+main,footer nav{max-width:66ch;margin:0 auto;padding:3rem 1.25rem}
+img{width:56px;height:56px;border-radius:14px}
+h1{font-size:2rem;line-height:1.15;letter-spacing:-.02em;margin:1.25rem 0 .5rem}
+h2{font-size:1.25rem;line-height:1.3;margin:2.5rem 0 .5rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+p,ul,ol{margin:.6rem 0}ul,ol{padding-left:1.4rem}li{margin:.4rem 0}
+.soft{color:var(--soft)}a{color:var(--link)}
+footer{border-top:1px solid var(--line)}
+footer nav{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;padding-block:1.25rem 3rem}
+footer a{padding:.5rem 0}
+footer a[aria-current]{color:var(--ink);text-decoration:none}
