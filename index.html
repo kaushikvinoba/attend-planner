@@ -20,7 +20,9 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="calm.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
+<script>document.documentElement.classList.add("js")</script>
+<script src="site.js?v=3" defer></script>
 </head>
 <body>
 <a class="jump" href="#main">Skip to content</a>
@@ -37,15 +39,22 @@
         <h1>Can I skip this class?</h1>
         <p>Know before you skip. Attend is a free attendance and study planner for college students, on Android and in the browser.</p>
         <p class="acts"><a class="btn main" href="Attend.apk" download>Download the app</a><a class="btn line" href="app/">Open in browser</a></p>
+        <p class="insta" hidden>You are inside Instagram, which may block the download. Open the menu at the top, choose to open this page in your browser, then tap Download.</p>
       </div>
       <div class="check">
         <div class="ask">
           <fieldset class="seg three"><legend class="sr">Which class?</legend>
-            <label><input type="radio" name="subject" id="maths" checked><span>Maths</span></label><label><input type="radio" name="subject" id="english"><span>English</span></label><label><input type="radio" name="subject" id="physics"><span>Physics</span></label>
+            <label><input type="radio" name="subject" id="maths" checked><span>Maths</span></label><label><input type="radio" name="subject" id="english"><span>English</span></label><label><input type="radio" name="subject" id="physics"><span>Physics</span></label><label class="jsonly"><input type="radio" name="subject" id="mine"><span>Yours</span></label>
           </fieldset>
           <fieldset class="seg"><legend class="sr">What will you do?</legend>
             <label><input type="radio" name="choice" id="skip" checked><span>Skip it</span></label><label><input type="radio" name="choice" id="go"><span>Go to class</span></label>
           </fieldset>
+          <div class="yours" hidden>
+            <label>Classes held<input type="number" inputmode="numeric" id="held" min="1" max="400" value="40"></label>
+            <label>Attended<input type="number" inputmode="numeric" id="att" min="0" max="400" value="31"></label>
+            <label>Needed %<input type="number" inputmode="numeric" id="min" min="1" max="100" value="75"></label>
+          </div>
+          <div class="live" hidden><p class="verdict"></p><p class="num"><b></b> <span></span></p><p class="next"></p></div>
           <div class="answer" role="status">
           <div class="v maths skip"><p class="verdict">Yes. Maths stays above 75%.</p><p class="num"><b>83.7%</b> <span>85.7% now</span></p><p>After this you could still miss 5 more.</p></div>
           <div class="v maths go"><p class="verdict">Maths goes up a little.</p><p class="num"><b>86%</b> <span>85.7% now</span></p><p>You could still miss 6 later.</p></div>
@@ -56,11 +65,12 @@
           </div>
         </div>
         <div class="band">
+        <div class="reg livereg" role="img" hidden></div>
         <div class="reg v maths" role="img" aria-label="Maths so far: 42 classes, 36 attended, 6 missed. The last box is this class."><i></i><i></i><i></i><i></i><i></i><i class="a"></i><i></i><i></i><i></i><i></i><i></i><i class="a"></i><i></i><i></i><i class="d"></i><i class="d"></i><i></i><i></i><i></i><i class="a"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="a"></i><i class="a"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="a"></i><i></i><i></i><i></i><i class="this"></i></div>
         <div class="reg v english" role="img" aria-label="English so far: 28 classes, 22 attended, 6 missed. The last box is this class."><i></i><i></i><i></i><i></i><i class="a"></i><i></i><i></i><i></i><i class="a"></i><i></i><i></i><i></i><i class="a"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="a"></i><i class="a"></i><i></i><i></i><i></i><i></i><i class="a"></i><i></i><i></i><i class="this"></i></div>
         <div class="reg v physics" role="img" aria-label="Physics so far: 38 classes, 28 attended, 10 missed. The last box is this class."><i></i><i></i><i class="a"></i><i></i><i></i><i></i><i class="a"></i><i class="a"></i><i></i><i></i><i></i><i></i><i></i><i class="a"></i><i></i><i></i><i class="d"></i><i></i><i class="a"></i><i></i><i></i><i></i><i class="a"></i><i class="a"></i><i></i><i></i><i></i><i></i><i></i><i class="a"></i><i></i><i></i><i></i><i class="a"></i><i></i><i class="a"></i><i></i><i></i><i class="this"></i></div>
           <div class="under"><p class="key"><span><i></i>Attended</span><span><i class="a"></i>Missed</span><span><i class="d"></i>On duty</span><span><i class="this"></i>This class</span></p>
-          <p class="note">A made-up student at a college that asks for 75%. In the app you set your own minimum.</p></div>
+          <p class="note"><span class="jsonly">Tap any box to change it, or open Yours and use your own numbers. Nothing you type leaves this page. </span><span class="sample">Maths, English and Physics are a made-up student at a college that asks for 75%.</span></p></div>
         </div>
       </div>
     </div>
@@ -85,7 +95,13 @@
         <p>Widgets and reminders work in the Android app.</p>
       </div>
       <div class="widgets">
-        <picture><source srcset="img/next-dark.webp" media="(prefers-color-scheme:dark)"><img src="img/next-light.webp" width="720" height="381" loading="lazy" alt="Next class widget: Algebra and Calculus, Room 204, ends 9:50, attendance 85.7%, skip it 83.7%, with Present and Absent buttons."></picture>
+        <div class="nojs"><picture><source srcset="img/next-dark.webp" media="(prefers-color-scheme:dark)"><img src="img/next-light.webp" width="720" height="381" loading="lazy" alt="Next class widget: Algebra and Calculus, Room 204, ends 9:50, attendance 85.7%, skip it 83.7%, with Present and Absent buttons."></picture></div>
+        <div class="alert jsonly" aria-hidden="true"><svg viewBox="0 0 100 100" width="44" height="44"><rect width="100" height="100" rx="22" fill="#3f49b5"/><path d="M24 78L46.5 26.5Q50 19 53.5 26.5L76 78" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M40.5 60.5L48.5 68.5L60 53" fill="none" stroke="#a9ecc0" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>Maths in 10 minutes</b><span>Room 204. Attendance 85.7%</span></p></div>
+        <div class="widget jsonly">
+          <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="53"/><circle class="on" cx="60" cy="60" r="53" pathLength="100"/></svg><b>85.7%</b></div>
+          <div class="info"><span class="when">Now</span><b>Algebra and Calculus</b><span class="room">Room 204</span><span class="clock"></span><span class="skipit">Skip it: 83.7%</span></div>
+          <div class="pa"><button type="button" data-mark="p" aria-pressed="false">Present</button><button type="button" data-mark="a" aria-pressed="false">Absent</button></div>
+        </div>
         <picture><source srcset="img/week-dark.webp" media="(prefers-color-scheme:dark)"><img src="img/week-light.webp" width="720" height="678" loading="lazy" alt="Week widget with Maths, Physics, PSC and English for each day. Friday is highlighted."></picture>
       </div>
     </div>
@@ -93,15 +109,21 @@
 
   <section class="wrap rest">
     <h2>And the rest of the semester</h2>
-    <dl>
-      <div><dt>Timetable by code</dt><dd>One person types it in. Everyone else enters the code and gets the same subjects, class times and holidays. Attendance stays private.</dd></div>
-      <div><dt>Tasks and exams</dt><dd>Assignments, records and tests by date, with the days left for each exam.</dd></div>
-      <div><dt>Marks</dt><dd>See what to score in the next test to reach the average you want. Add your grades for SGPA and CGPA.</dd></div>
-      <div><dt>Class groups</dt><dd>Posts, notes and doubts for your own class. People join with a code.</dd></div>
-    </dl>
-    <div class="shots">
-      <img src="img/tasks.webp" width="660" height="983" loading="lazy" alt="The tasks page with a PSC assignment due tomorrow and a Physics record due in 3 days.">
-      <img src="img/group.webp" width="660" height="1227" loading="lazy" alt="A class group with posts about a unit test and a Physics record.">
+    <div class="parts">
+      <h3><button type="button" aria-pressed="true" data-part="code">Timetable by code</button></h3><p>One person types it in. Everyone else enters the code and gets the same subjects, class times and holidays. Attendance stays private.</p>
+      <h3><button type="button" aria-pressed="false" data-part="tasks">Tasks and exams</button></h3><p>Assignments, records and tests by date, with the days left for each exam.</p>
+      <h3><button type="button" aria-pressed="false" data-part="marks">Marks</button></h3><p>See what to score in the next test to reach the average you want. Add your grades for SGPA and CGPA.</p>
+      <h3><button type="button" aria-pressed="false" data-part="group">Class groups</button></h3><p>Posts, notes and doubts for your own class. People join with a code.</p>
+    </div>
+    <div class="stage">
+      <div class="view code" data-view="code" role="img" aria-label="Entering the class code K7QM 4R2X brings in four subjects with their times and rooms.">
+        <p class="say2">Join your class timetable</p><p class="typed"><span></span><i></i></p>
+        <ul><li><b>Algebra and Calculus</b><span>9:00, Room 204</span></li><li><b>Problem Solving Using C</b><span>10:00, Lab 3</span></li><li><b>Engineering Physics</b><span>11:15, Room 112</span></li><li><b>Product Development Lab</b><span>2:00 pm, Workshop 1</span></li></ul>
+        <p class="got">4 classes added to Friday</p>
+      </div>
+      <img class="view" data-view="tasks" src="img/tasks.webp" width="660" height="983" loading="lazy" alt="The tasks page with a PSC assignment due tomorrow and a Physics record due in 3 days.">
+      <img class="view" data-view="marks" src="img/marks.webp" width="660" height="983" loading="lazy" alt="The marks page. Algebra and Calculus is at 76%, and the next test needs 42 of 50 to reach 80%.">
+      <img class="view" data-view="group" src="img/group.webp" width="660" height="1227" loading="lazy" alt="A class group with posts about a unit test and a Physics record.">
     </div>
   </section>
 
@@ -137,10 +159,10 @@
           <label class="t-steel"><input type="radio" name="colour" id="t-steel"><span class="sr">Steel</span></label>
         </fieldset>
       </div>
-      <div class="today" role="img" aria-label="The Today page in the colour you picked: Don’t miss Physics today.">
-        <p class="say">Don’t miss Physics today.</p>
-        <p class="mut">You are at 73.7%. Attend the next 2 classes to get back to 75%.</p>
-        <div class="card"><b>Algebra and Calculus</b><span>9:00, Room 204</span><div><span class="p">Present</span><span class="ab">Absent</span></div></div>
+      <div class="today">
+        <p class="say" aria-live="polite">Don’t miss Physics today.</p>
+        <p class="mut" id="tmut">You are at 73.7%. Attend the next 2 classes to get back to 75%.</p>
+        <div class="card"><b>Engineering Physics</b><span>11:15, Room 112</span><div><button type="button" class="p" data-phy="p" aria-pressed="false">Present</button><button type="button" class="ab" data-phy="a" aria-pressed="false">Absent</button></div></div>
       </div>
     </div>
   </section>
@@ -173,6 +195,7 @@
     </ul>
   </section>
 </main>
+<div class="bottom" hidden><a class="btn main" href="Attend.apk" download>Download the app</a></div>
 <footer class="wrap foot">
   <p>Attend, an independent student project</p>
   <p><a href="app/">Open in browser</a><a href="help.html">Help</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="mailto:attendapp29@gmail.com">Contact</a></p>
